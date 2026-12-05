@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import 'katex/dist/katex.min.css';
 import { SITE } from '../config';
 import RegressionBackground from '../components/RegressionBackground.astro';
 
@@ -9,6 +8,7 @@ const { title, description = SITE.tagline, favicon } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname;
 const isHome = path === `${base}/` || path === base;
+const isTlr = path.startsWith(`${base}/tlr`);
 const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
 const nav = [
   { href: `${base}/`, label: 'Home', match: (p: string) => p === `${base}/` || p === base },
@@ -37,7 +37,11 @@ const nav = [
     <meta name="theme-color" content="#0c1c18" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" />
+    <link rel="preload" href={`${base}/fonts/funnel-display/FunnelDisplay-Variable.woff2`} as="font" type="font/woff2" crossorigin />
+    <!-- KaTeX CSS must match the KaTeX that rehype-katex renders with (0.16.47 in package-lock);
+         it also provides the KaTeX_Main fonts (Computer Modern) used on TLR pages. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" />
     {favicon
       ? <link rel="icon" href={`${base}${favicon}`} type="image/png" />
       : <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />}
@@ -63,7 +67,7 @@ const nav = [
       </div>
     </header>
 
-    <main class={isHome ? undefined : "page"}><slot /></main>
+    <main class={isHome ? undefined : isTlr ? "page tlr" : "page"}><slot /></main>
 
     <footer>
       <div class="wide">
