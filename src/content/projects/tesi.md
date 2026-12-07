@@ -13,8 +13,6 @@ Industrial text data is short, full of jargon and very unbalanced: a few classes
 
 ## What I did
 
-During my internship at Brembo I used large language models to generate synthetic examples for the under-represented classes. I then compared classifiers trained on real data alone with those trained on real plus synthetic data, tracking every experiment in MLflow.
+During my internship at Brembo I used LLMs to generate synthetic examples for the under-represented classes. I then compared classifiers trained on real data alone with those trained on real plus synthetic data, tracking every experiment in MLflow.
 
-## Results
-
-Well-targeted synthetic data helps the rare classes the most. The work also showed that quality checks on the generated text matter as much as its quantity.
+The project is covered by NDA and proprietary patent.

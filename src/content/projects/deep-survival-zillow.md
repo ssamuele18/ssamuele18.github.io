@@ -8,6 +8,6 @@ tags: [Survival analysis, Geostatistics, Deep learning]
 tlr: where-dl-fails
 ---
 
-By borrowing information from nearby locations and time frames, this framework captures smooth transitions and spatio-temporal heterogeneity in how quickly homes sell. The result is significantly better survival predictions than a single global model or a set of isolated regional analyses.
+The project involves the use of survival analysis and geo-statistics with the aim to increase interpretability of deep dearning models at the cost of reducing accuracy. The dataset in use is Zestimate, from the Zillow challenge (Kaggle). I wanted to switch from DL algorithms to actually understand why some factors, variables or areas were selling faster than others and get interpretability at the cost of reducing accuracy.
 
-The full story, from Zillow's Zestimate error to Kriging and Deep Survival Nets, is told in the related TLR article.
+Read more on TLR (Where DL Fails - Survival analysis & geostatistics for interpretable house-pricing modelling - June 2025)
