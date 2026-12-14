@@ -7,6 +7,13 @@
   font-display: swap;
 }
 
+/* Gloock (SIL OFL 1.1) - hero name. Inter (OFL) - TLR titles. Cormorant Garamond (OFL) - TLR text.
+   Licences in /fonts/*/OFL.txt */
+@font-face { font-family: 'Gloock'; src: url('/fonts/gloock/Gloock-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant/CormorantGaramond-Variable.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant/CormorantGaramond-Italic-Variable.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+
 /* Tema chiaro: carta crema, verde foresta, salvia, oro + un accento arancio neon.
    Tema scuro: verde profondo con terracotta. Ispirati ai motivi geometrici "low-poly"
    e al vetro liquido di iOS. Il tema si sceglie col tasto in alto a destra (data-theme). */
@@ -155,7 +162,7 @@ code, pre { font-family: var(--mono); }
   padding: 5px 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-bg);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
-.hero h1 { font-size: clamp(2.8rem, 8.5vw, 5.8rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; margin: 0.2em 0 0.15em; }
+.hero h1 { font-family: 'Gloock', Georgia, serif; font-size: clamp(2.8rem, 8.5vw, 5.8rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; margin: 0.2em 0 0.15em; }
 .hero p.lead { max-width: 560px; color: var(--muted); font-size: 1.12rem; margin: 0.4em 0; }
 .hero p.lead.tag-line { color: var(--text); font-weight: 600; font-size: 1.2rem; }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
@@ -345,20 +352,24 @@ article.post th, article.post td { padding: 10px 14px; border-bottom: 1px solid 
 article.post thead th { font-family: var(--display); font-weight: 600; font-size: 0.98rem; border-bottom: 2px solid var(--line); background: var(--glass-bg); }
 article.post blockquote .katex-display { margin: 0.6em 0; }
 
-/* ---------- TLR: a LaTeX-paper feel (Computer Modern via KaTeX's own fonts) ---------- */
+/* ---------- TLR: readable paper look. Inter for titles, Cormorant Garamond (the closest
+   free serif to the TeX book look) for body text. Math stays in KaTeX (Computer Modern). ---------- */
 main.tlr {
-  --sans: 'KaTeX_Main', 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
-  --display: 'KaTeX_Main', 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
+  --sans: 'Cormorant Garamond', 'Garamond', 'Times New Roman', serif;
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'KaTeX_Typewriter', 'Latin Modern Mono', 'JetBrains Mono', monospace;
   font-family: var(--sans);
-  font-size: 1.12rem;
-  line-height: 1.6;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
-main.tlr h1, main.tlr h2, main.tlr h3 { letter-spacing: 0; line-height: 1.15; }
-main.tlr details.quarter summary, main.tlr .entries a { font-weight: 400; }
-main.tlr article.post h1, main.tlr .page-head h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 400; }
-main.tlr article.post h2 { font-size: 1.5rem; font-weight: 700; }
-main.tlr article.post h3 { font-size: 1.2rem; font-weight: 700; }
+main.tlr h1, main.tlr h2, main.tlr h3 { letter-spacing: -0.015em; line-height: 1.15; font-family: var(--display); }
+main.tlr details.quarter summary, main.tlr .entries a { font-weight: 600; }
+main.tlr article.post h1, main.tlr .page-head h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; }
+main.tlr article.post h2 { font-size: 1.5rem; font-weight: 650; }
+main.tlr article.post h3 { font-size: 1.2rem; font-weight: 650; }
+main.tlr .meta, main.tlr .tag { font-family: var(--mono); }
+main.tlr .sub { font-family: var(--sans); font-size: 1.3rem; }
 main.tlr .abstract { font-size: 0.98rem; }
 main.tlr .abstract strong { font-weight: 700; }
 main.tlr .katex { font-size: 1.04em; }
