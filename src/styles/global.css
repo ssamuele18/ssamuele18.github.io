@@ -8,7 +8,7 @@
 }
 
 /* Gloock (SIL OFL 1.1) - hero name. Inter (OFL) - TLR titles. Cormorant Garamond (OFL) - TLR text.
-   Licences in /fonts/*/OFL.txt */
+   Licences in the fonts folders (OFL.txt files) */
 @font-face { font-family: 'Gloock'; src: url('/fonts/gloock/Gloock-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant/CormorantGaramond-Variable.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
